@@ -1,0 +1,56 @@
+int mn1=0,mn2=0;
+void search(TreeNode* root)
+{   if(root==NULL) return;
+    if(root->left==NULL) 
+    {
+        mn1=root->val;
+        if (root->right==NULL) return;
+        TreeNode* tmp=root->right;
+        while(true)
+        {
+            if(tmp->left==NULL)
+            {
+                mn2=tmp->val;
+                break;
+            }
+            tmp=tmp->left;
+
+        }
+    }
+
+  
+
+    else if(root->left->left==NULL)
+        {
+            mn1=root->left->val;
+            if(!root->left->right) mn2=root->val;
+            else
+            {
+                TreeNode* tmp=root->left->right;
+             while(true)
+             {
+            if(tmp->left==NULL)
+             {
+                mn2=tmp->val;
+                break;
+             }
+             tmp=tmp->left;
+
+             }
+
+            }
+            return;
+        }
+    else
+        search(root->left);
+}
+
+
+class Solution {
+public:
+    int getMinimumDifference(TreeNode* root) {
+        search(root);
+        cout<<mn1<<" "<<mn2<<endl;
+        return abs(mn2-mn1);
+    }
+};
